@@ -9,7 +9,6 @@ secrets/
 
 # Database dumps and backups
 *.dump
-*.backup
 *.bak
 backups/
 dumps/
