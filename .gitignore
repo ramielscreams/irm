@@ -1,0 +1,39 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+.pgpass
+pgpass.conf
+credentials.json
+secrets/
+
+# Database dumps and backups
+*.dump
+*.backup
+*.bak
+backups/
+dumps/
+
+# Logs
+*.log
+logs/
+
+# Python dependencies and cache
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+
+# IDE configurations
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
