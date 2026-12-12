@@ -1,0 +1,22 @@
+%% Figure 1. Conceptual (non-quantitative): the city as an open metabolic system
+flowchart LR
+  subgraph EXT["External resource systems (regional and global)"]
+    M["Mining and extraction"] --> R["Processing and refining"] --> MF["Manufacturing"]
+    G["Electricity generation"]
+  end
+  subgraph CITY["Urban system boundary"]
+    I["Infrastructure and in-use stocks"] --> U["Technology use and services"]
+    U --> D["Degradation and discard"]
+    D --> C["Collection"]
+  end
+  subgraph REC["Recovery systems (inside or outside the city)"]
+    RP["Repair, refurbishment, second life"]
+    RY["Recycling and material recovery"]
+  end
+  MF -->|"products, components"| I
+  G -->|"electricity"| U
+  C --> RP --> I
+  C --> RY -->|"secondary materials"| MF
+  RY -->|"residues, losses"| W["Disposal and dissipation"]
+  U -->|"emissions to air, water"| ENV["Environment"]
+  R -->|"process emissions, waste, water use"| ENV

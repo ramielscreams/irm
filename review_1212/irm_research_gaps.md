@@ -1,0 +1,63 @@
+# IRM research gaps and unresolved issues (v0.1, 12 December 2026)
+
+Ordered by priority. "Blocks" says which research question or step the issue holds up.
+
+## A. Decisions needed from the researcher (before Set 2 migration)
+
+| # | Issue | Why it matters | Blocks | Recommendation |
+|---|---|---|---|---|
+| A1 | Approve or amend the Set 2 data dictionary | Requirement rows hold no quantities; units are free text; flow endpoints are ambiguous | SRQ2, SRQ3, all quantitative work | Approve the seven listed items; they are low-risk on an empty database |
+| A2 | Vehicle segment | DECIDED 12 Dec: three segments (passenger 4W; 2W/3W; public transport) as use cases | Case scope | Populate passenger 4W first; see irm_design_segments_projections.md |
+| A3 | NMC variant (NMC811 default vs NMC622) | Changes Ni/Co/Mn intensity | SRQ4 | Keep NMC811 unless the chosen inventory reports 622 |
+| A4 | Geographic level for each quantity (NCT Delhi / NCR / India) | Avoids silently mixing levels | SRQ4 to SRQ6 | Adopt location hierarchy (P) and report at observed level only |
+| A5 | Scenario and projection representation | Requested 12 Dec: projections sub-table off use_case | Section 6.7 | Approve proposed `scenarios`, `use_case_projections`, `use_case_projection_sources` and optional scenario_id on flows/metrics |
+| A6 | Study periods | DECIDED 12 Dec: historical 2015-2025, reference FY 2025-26, horizon 2035 | All indicators | Still to do: confirm CEA factor coverage for FY 2025-26; assemble 2015-2025 VAHAN series by segment; choose battery lifetime assumptions for retirements to 2035 |
+
+## B. Architectural weaknesses in the implemented schema
+
+1. `resource_flows` origin/destination checks are "at least one" and NOT VALID; undirected `supply_chain_stage_id` and `urban_deployment_id` duplicate the directed columns. Traversal and aggregation are unsafe until fixed (P).
+2. `resource_metrics` has ten optional subject FKs with no exactly-one rule (P).
+3. Free-text `unit` columns; no quantity kinds or conversions (P: `measurement_units`).
+4. `resource_locations` has only a name: no type, parent or ISO code (P).
+5. `resource_sources` has only a name: no authors, year, DOI, URL, access date, licence; junctions lack page/table locators (P).
+6. No uncertainty representation beyond proposed min/max; no data-quality (pedigree) scores (M).
+7. No temporal dimension on requirements or deployments (P adds reference_year, dates).
+8. No secondary indexes on 104 FK columns (M; scheduled step 6).
+9. No views or saved queries; analytical capability is undemonstrated (M).
+10. Junctions carry almost no relationship attributes (only `flow_direction`); nature and evidence of links not recorded (P adds `evidence_level` on technology-EoL links only).
+11. No representation of dynamic stocks, lifetimes or retirement distributions (M; out of scope for v1).
+12. `fk_resource_metrics_resource_flow` cascades on delete, so deleting a flow deletes its observations (P: change to RESTRICT).
+13. Naming differs between layers (singular core, plural extension). Cosmetic; do not rename before demonstration.
+
+## C. Methodological issues
+
+1. Literature review: screening log with counts is not yet recorded; needed for reproducibility.
+2. Emissions metrics come from external LCAs with different boundaries; the database must store scope and boundary per value and must not be described as an ISO 14040/44 LCA.
+3. Retirement and collection volumes in India are modelled, not observed; collection-rate denominators will be estimates.
+4. Fleet chemistry mix for Delhi is not published in VAHAN; LFP/NMC shares will need proxies or scenarios.
+5. Grid emission factor choice (national, regional, marginal) changes results and must be fixed per scenario.
+6. HHI needs complete country distributions for the same material, stage and year; refining shares are often only in IEA charts.
+7. Double counting of recovered materials across intermediate processes needs an explicit rule in views (count at re-entry to manufacturing).
+8. Mass balance will often not close with secondary data; record imbalance, do not force.
+
+## D. Source and evidence gaps
+
+| Source | Gap | Action |
+|---|---|---|
+| Delhi EV Policy 2026 | Official notification not accessed; name, date, provisions from news only | Obtain gazette notification |
+| CEA CO2 Baseline Database | Latest version (22.0 listed) and factor not verified | Download user guide and data file |
+| Ministry of Mines 2023 critical minerals report | Primary document not accessed; revisions after 2023 unchecked | Obtain report; check for updates |
+| USGS 2025 critical minerals list | Federal Register citation not verified | Verify citation |
+| USGS MCS 2026 DOI | DOI pattern assumed | Verify DOI |
+| ISO 59004/59020 | Editions and URLs not verified; paywalled | Verify via ISO catalogue |
+| IPCC AR6 WGIII Ch. 8 and 10 | Page ranges from memory | Verify against PDF |
+| Baars et al. (2021), Ciez & Whitacre (2019), Harper et al. (2019) | Only metadata verified this session; findings described qualitatively | Read full text before citing any number |
+| India-specific peer-reviewed battery MFA | None verified in this round | Targeted search (Scopus/Web of Science) |
+| BWMR 2022 amendments (2023 to 2025) | Not compiled | Compile from MoEFCC gazette |
+
+## E. Discrepancies found during reconciliation
+
+- Project memory index described the proposed Set 2 tables as "units reference, citations, resource-metric anchor". The data dictionary itself proposes `measurement_units`, `criticality_frameworks` and `resource_criticality_assessments`, with citation fields added to `resource_sources`. The manuscript follows the data dictionary.
+- The proposal's "Critical Material", "Source Region", "Processing / Refining", "Energy Source" and "Emissions Profile" entities are not separate tables: they are realised through `resources` + `resource_categories`, `resource_locations`, `supply_chain_stages`, energy rows in `resources`, and `abatement_profile` / `resource_metrics`. Criticality has no implemented home until the proposed tables are approved.
+- The proposal file referred to as `irm_prop.md` was not found under that name; the uploaded proposal text ("Proposed Final Year Research Project") was used.
+- Manuscript prose is about 9,200 words, above the 6,000 to 8,000 target. Candidates for cutting: Section 5.2 history paragraph, Section 2.5 detail, Section 6.5 policy paragraph.

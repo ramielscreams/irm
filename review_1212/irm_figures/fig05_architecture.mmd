@@ -1,0 +1,20 @@
+%% Figure 5. Original technology-oriented core versus resource-oriented extension (implemented tables, schema as of 2026-12-08)
+flowchart LR
+  subgraph CORE["Original decarbonization core (10 entities)"]
+    AC["asset_class"] --> AT["asset_type"]
+    PR["problem"]; SC["solution_category"] --> SO["solution"]
+    TE["technology"]; PV["provider"]; UC["use_case"]; AP["abatement_profile"]; LS["lifecycle_stage"]
+  end
+  subgraph EXTN["Resource-oriented extension (14 entities)"]
+    RCAT["resource_categories"] --> RES["resources"]
+    MR["material_requirements"]; ER["energy_requirements"]
+    SCH["supply_chains"] --> SCS["supply_chain_stages"]; LOC["resource_locations"]
+    UD["urban_deployments"]; EOL["eol_pathways"]; RM["recovery_methods"]; RMAT["recovered_materials"]
+    RF["resource_flows"]; MET["resource_metrics"]; SRC["resource_sources"]
+  end
+  TE --> MR & ER
+  RES --> MR & ER & RF & RMAT
+  TE -.->|"technology_eol_pathways"| EOL
+  UC --> UD
+  AP -.->|"abatement_profile_urban_deployments"| UD
+  SRC -.->|"9 provenance junctions"| MR

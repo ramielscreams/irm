@@ -1,0 +1,14 @@
+%% Figure 4. Research methodology workflow (proposed; iterative loops shown dashed)
+flowchart TB
+  S1["1 Conceptual framework"] --> S2["2 Literature search and screening"]
+  S2 --> S3["3 Audit of existing schema (completed Dec 2026)"]
+  S3 --> S4["4 Identify resource-flow entities"] --> S5["5 Refine relational structures"]
+  S5 --> S6["6 Secondary data acquisition"] --> S7["7 Classification and unit standardisation"]
+  S7 --> S8["8 Source verification and provenance"] --> S9["9 Representative EV flow mapping"]
+  S9 --> S10["10 Material and energy dependency analysis"]
+  S9 --> S11["11 Circularity and recovery analysis"]
+  S10 & S11 --> S12["12 Analytical query and view development"]
+  S12 --> S13["13 Validation against competency questions"]
+  S13 --> S14["14 Interpretation and limitations"]
+  S13 -.->|"schema defects"| S5
+  S13 -.->|"data gaps"| S6

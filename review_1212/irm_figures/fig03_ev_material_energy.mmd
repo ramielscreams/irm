@@ -1,0 +1,24 @@
+%% Figure 3. Conceptual: integrated EV material and energy pathways (no quantities implied)
+flowchart TB
+  subgraph MAT["Material pathway"]
+    A1["Critical minerals: Li, Ni, Co, Mn, graphite, P, Fe; Cu, Al, steel; REE (magnet motors only)"]
+    A1 --> A2["Refining and precursor / cathode / anode production"]
+    A2 --> A3["Cell, module and pack manufacturing"]
+    A3 --> A4["Vehicle assembly"]
+    A2b["Copper, aluminium, steel, power electronics"] --> A5["Charging equipment"]
+  end
+  subgraph EN["Energy pathway"]
+    E1["Generation mix (coal, gas, hydro, nuclear, solar, wind)"] --> E2["Transmission and distribution"]
+    E2 --> E3["Distribution grid and connections"] --> E4["Charging point (charging losses)"]
+  end
+  A4 --> V["Battery-electric vehicle in urban use"]
+  A5 --> E4
+  E4 --> V
+  V --> S["Urban mobility service (vkm, pkm)"]
+  V --> DG["Battery degradation / vehicle end of life"]
+  DG --> RF["Repair, refurbishment"] --> V
+  DG --> SL["Second-life stationary storage"] --> RC
+  DG --> RC["Recycling: pyro-, hydro-, direct"]
+  RC -->|"recovered materials"| A2
+  RC --> RS["Residues and losses"]
+  A2 -.->|"process energy"| E2
