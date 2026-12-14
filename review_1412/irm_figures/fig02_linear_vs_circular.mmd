@@ -1,0 +1,17 @@
+%% Figure 2. Conceptual: linear versus circular material pathways (not to scale; losses at every node)
+flowchart LR
+  subgraph L["Linear pathway"]
+    L1["Extraction"] --> L2["Manufacturing"] --> L3["Urban use"] --> L4["Waste / disposal"]
+  end
+  subgraph CL["Circular supply web"]
+    C1["Extraction (virgin input)"] --> C2["Manufacturing"] --> C3["Urban use (in-use stock)"]
+    C3 -->|"delay: service life"| C4["Collection"]
+    C4 --> C5["Repair / refurbishment"] --> C3
+    C4 --> C6["Second-life application"]
+    C6 -->|"delay: second service life"| C7["Recycling"]
+    C4 --> C7
+    C7 -->|"closed-loop: battery-grade"| C2
+    C7 -->|"open-loop: other products"| C8["Other product systems"]
+    C7 --> C9["Residues, slag, dissipative losses"]
+    C4 -.->|"uncollected / informal leakage"| C9
+  end
