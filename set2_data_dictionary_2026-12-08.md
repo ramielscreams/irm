@@ -1,3 +1,5 @@
+> **Status (added 19 December 2026):** historical design record. This draft of 8 December 2026 was approved in parts (2.1 to 2.4) and applied to the live database on 15 December 2026 (53 to 56 tables), followed by a cleanup the same day. Where the built schema differs from this draft, the database (`ak.backup`, `schema.sql`) is authoritative. Known differences: the parent-child location hierarchy was dropped in favour of ISO country and ISO 3166-2 subdivision codes plus an `urban_region` field; parent hierarchies for technologies and resources (2.5) are deferred; `observation_status` keeps five values, and projections get their own mode column. Previously named `IRM Set 2 data dictionary (draft).md`.
+
 # IRM Set 2 data dictionary (draft)
 
 Dec 8, 2026 · @aditya
